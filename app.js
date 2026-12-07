@@ -13,10 +13,19 @@
   const empty = document.getElementById("emptyState");
   const dialog = document.getElementById("postDialog");
   const dialogBody = document.getElementById("dialogBody");
+  const dialogClose = document.getElementById("dialogClose");
+
+  if (
+    !wall || !search || !tagList || !count ||
+    !empty || !dialog || !dialogBody || !dialogClose
+  ) {
+    console.error("PROCESO: No se encontraron todos los elementos necesarios del HTML.");
+    return;
+  }
 
   let activeTag = "Todo";
 
-  // Evita que los textos de las publicaciones interpreten HTML.
+  // ESCAPAR TEXTO HTML
   const esc = value =>
     String(value ?? "").replace(/[&<>"']/g, c => ({
       "&": "&amp;",
@@ -26,7 +35,7 @@
       "'": "&#39;"
     })[c]);
 
-  // Reconoce enlaces habituales de YouTube.
+  // IDENTIFICAR VIDEOS DE YOUTUBE
   function getYouTubeId(url) {
     try {
       const u = new URL(url);
@@ -54,7 +63,7 @@
     return null;
   }
 
-  // Formato de fecha.
+  // FECHAS
   function dateText(value) {
     if (!value) return "";
 
@@ -69,7 +78,7 @@
     }).format(d);
   }
 
-  // Categorías.
+  // CATEGORÍAS
   function renderTags() {
     const tags = [
       "Todo",
@@ -88,10 +97,10 @@
     `).join("");
   }
 
-  // CONTENIDO VISUAL DE CADA TARJETA.
+  // CONTENIDO VISUAL DE CADA TARJETA
   function cardMedia(post) {
 
-    // 1. YOUTUBE: miniatura real del video.
+    // YOUTUBE: MINIATURA REAL
     if (post.type === "youtube") {
       const videoId = getYouTubeId(post.media || "");
 
@@ -106,21 +115,20 @@
             src="${esc(thumbnail)}"
             alt="Vista previa: ${esc(post.title)}"
             loading="lazy"
-            onerror="this.style.display='none';this.nextElementSibling.hidden=false;"
+            data-youtube-thumbnail="true"
           >
-
           <span class="media-play" hidden>▶</span>
         `;
       }
 
       return `
         <div class="video-thumb">
-          <span>▶</span>
+          ▶
         </div>
       `;
     }
 
-    // 2. MP4: vista previa del video original.
+    // MP4: VISTA PREVIA DEL VIDEO
     if (post.type === "mp4") {
       return `
         <video
@@ -144,18 +152,18 @@
       `;
     }
 
-    // 3. IMÁGENES: fotografía original.
+    // FOTOGRAFÍAS
     if (post.type === "image" && post.image) {
       return `
         <img
           src="${esc(post.image)}"
-          alt="${esc(post.imageAlt || post.title || "Imagen")}"
+          alt="${esc(post.imageAlt || post.title || "Imagen de publicación")}"
           loading="lazy"
         >
       `;
     }
 
-    // 4. PUBLICACIONES ESCRITAS: portada editorial.
+    // PUBLICACIONES ESCRITAS
     if (post.type === "text") {
       return `
         <div class="text-thumb">
@@ -169,7 +177,7 @@
     return "";
   }
 
-  // CONSTRUCCIÓN DEL TABLERO.
+  // CONSTRUIR TABLERO
   function render() {
     const term = search.value
       .trim()
@@ -212,12 +220,19 @@
           data-post="${esc(post.id)}"
           aria-label="Abrir publicación: ${esc(post.title)}"
         >
+
           <div class="post-media">
+
             ${cardMedia(post)}
-            <span class="media-label">${label}</span>
+
+            <span class="media-label">
+              ${label}
+            </span>
+
           </div>
 
           <div class="post-preview">
+
             <div class="post-category">
               ${esc(post.category || "General")}
             </div>
@@ -231,13 +246,33 @@
             <div class="post-date">
               ${dateText(post.date)}
             </div>
+
           </div>
+
         </article>
       `;
     }).join("");
   }
 
-  // ABRIR PUBLICACIÓN COMPLETA.
+  // FALLBACK DE MINIATURAS DE YOUTUBE
+  // Compatible con CSP: no utiliza onerror inline.
+  wall.addEventListener("error", event => {
+    const image = event.target;
+
+    if (
+      image instanceof HTMLImageElement &&
+      image.dataset.youtubeThumbnail === "true"
+    ) {
+      const fallback = document.createElement("div");
+
+      fallback.className = "video-thumb";
+      fallback.textContent = "Miniatura no disponible";
+
+      image.replaceWith(fallback);
+    }
+  }, true);
+
+  // ABRIR PUBLICACIÓN COMPLETA
   function openPost(id) {
     const post = posts.find(item => item.id === id);
 
@@ -245,7 +280,7 @@
 
     let media = "";
 
-    // IMAGEN.
+    // IMAGEN
     if (post.type === "image" && post.image) {
       media = `
         <div class="full-media">
@@ -257,7 +292,7 @@
       `;
     }
 
-    // YOUTUBE.
+    // YOUTUBE
     else if (post.type === "youtube") {
       const videoId = getYouTubeId(post.media || "");
 
@@ -275,14 +310,14 @@
           </div>
         `
         : `
-          <p class="full-copy">
+          <div class="full-copy">
             No se pudo reconocer el enlace de YouTube.
             Revisá el campo media en posts.js.
-          </p>
+          </div>
         `;
     }
 
-    // MP4.
+    // MP4
     else if (post.type === "mp4") {
       media = `
         <div class="full-media">
@@ -304,6 +339,7 @@
       `;
     }
 
+    // TEXTO
     const caption = post.caption
       ? `<p class="full-caption">${esc(post.caption)}</p>`
       : "";
@@ -312,6 +348,7 @@
       ? `<div class="full-text">${esc(post.body)}</div>`
       : "";
 
+    // CRÉDITOS
     const credit = `
       <div class="full-credit">
         ${post.credit
@@ -343,13 +380,14 @@
           ${credit}
 
         </div>
+
       </article>
     `;
 
     dialog.showModal();
   }
 
-  // FILTROS.
+  // FILTROS DE CATEGORÍAS
   tagList.addEventListener("click", event => {
     const button = event.target.closest("[data-tag]");
 
@@ -361,10 +399,10 @@
     render();
   });
 
-  // BUSCADOR.
+  // BUSCADOR
   search.addEventListener("input", render);
 
-  // CLIC EN LAS TARJETAS.
+  // CLIC EN LAS PUBLICACIONES
   wall.addEventListener("click", event => {
     const card = event.target.closest("[data-post]");
 
@@ -373,7 +411,7 @@
     }
   });
 
-  // ACCESIBILIDAD CON TECLADO.
+  // ACCESIBILIDAD CON TECLADO
   wall.addEventListener("keydown", event => {
     if (
       (event.key === "Enter" || event.key === " ") &&
@@ -384,10 +422,10 @@
     }
   });
 
-  // CERRAR VISOR.
-  document
-    .getElementById("dialogClose")
-    .addEventListener("click", () => dialog.close());
+  // CERRAR VISOR
+  dialogClose.addEventListener("click", () => {
+    dialog.close();
+  });
 
   dialog.addEventListener("click", event => {
     if (event.target === dialog) {
@@ -395,7 +433,7 @@
     }
   });
 
-  // REDES SOCIALES.
+  // REDES SOCIALES
   const config = window.PROCESO_CONFIG || {};
 
   const instagram = document.getElementById("instagramLink");
@@ -409,7 +447,7 @@
     x.href = config.x;
   }
 
-  // INICIALIZAR.
+  // INICIALIZAR TABLERO
   renderTags();
   render();
 

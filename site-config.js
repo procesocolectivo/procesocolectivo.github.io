@@ -4,9 +4,7 @@
   No pongas contraseñas, tokens ni información privada.
 */
 window.PROCESO_CONFIG = {
-  email: "completar@gmail.com",
-  instagram: "https://www.instagram.com/TU_USUARIO/",
-  instagramLabel: "@TU_USUARIO",
-  x: "https://x.com/TU_USUARIO",
-  xLabel: "@TU_USUARIO"
+  email: "proceso.colectivoAR@gmail.com",
+  instagram: "https://www.instagram.com/proceso.colectivo/",
+  X: "https://x.com/TU_USUARIO",
 };

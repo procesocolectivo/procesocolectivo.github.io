@@ -135,6 +135,12 @@ input {
   gap: 30px;
 }
 
+.intro > div:first-child {
+  flex: 1 1 100%;
+  min-width: 0;
+  width: 100%;
+}
+
 .eyebrow,
 .feed-kicker {
   font-size: .65rem;
@@ -158,8 +164,9 @@ input {
 }
 
 .intro-text {
-  max-width: 780px;
+  display: block;
   width: 100%;
+  max-width: none;
   color: var(--muted);
   font-size: .98rem;
   line-height: 1.8;

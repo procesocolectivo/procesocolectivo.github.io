@@ -1,6 +1,11 @@
+
 (() => {
   "use strict";
-  const posts = Array.isArray(window.PROCESO_POSTS) ? window.PROCESO_POSTS : [];
+
+  const posts = Array.isArray(window.PROCESO_POSTS)
+    ? window.PROCESO_POSTS
+    : [];
+
   const wall = document.getElementById("postWall");
   const search = document.getElementById("searchInput");
   const tagList = document.getElementById("tagList");
@@ -8,111 +13,404 @@
   const empty = document.getElementById("emptyState");
   const dialog = document.getElementById("postDialog");
   const dialogBody = document.getElementById("dialogBody");
+
   let activeTag = "Todo";
 
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  })[c]);
+  // Evita que los textos de las publicaciones interpreten HTML.
+  const esc = value =>
+    String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[c]);
 
+  // Reconoce enlaces habituales de YouTube.
   function getYouTubeId(url) {
     try {
       const u = new URL(url);
-      if (u.hostname === "youtu.be") return u.pathname.slice(1).split("/")[0];
-      if (u.hostname.endsWith("youtube.com")) {
-        if (u.pathname === "/watch") return u.searchParams.get("v");
-        const m = u.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/);
-        return m ? m[1] : null;
+
+      if (u.hostname === "youtu.be") {
+        return u.pathname.slice(1).split("/")[0];
+      }
+
+      if (
+        u.hostname === "youtube.com" ||
+        u.hostname.endsWith(".youtube.com")
+      ) {
+        if (u.pathname === "/watch") {
+          return u.searchParams.get("v");
+        }
+
+        const match = u.pathname.match(
+          /^\/(?:embed|shorts)\/([^/?]+)/
+        );
+
+        return match ? match[1] : null;
       }
     } catch (_) {}
+
     return null;
   }
 
+  // Formato de fecha.
   function dateText(value) {
     if (!value) return "";
+
     const d = new Date(value + "T12:00:00");
-    return Number.isNaN(d.getTime()) ? "" : new Intl.DateTimeFormat("es-AR", {day:"numeric", month:"short", year:"numeric"}).format(d);
+
+    if (Number.isNaN(d.getTime())) return "";
+
+    return new Intl.DateTimeFormat("es-AR", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    }).format(d);
   }
 
+  // Categorías.
   function renderTags() {
-    const tags = ["Todo", ...new Set(posts.map(p => p.category).filter(Boolean))];
-    tagList.innerHTML = tags.map(tag =>
-      `<button class="tag-button${tag === activeTag ? " active" : ""}" type="button" data-tag="${esc(tag)}" aria-pressed="${tag === activeTag}">${esc(tag)}</button>`
-    ).join("");
+    const tags = [
+      "Todo",
+      ...new Set(posts.map(p => p.category).filter(Boolean))
+    ];
+
+    tagList.innerHTML = tags.map(tag => `
+      <button
+        class="tag-button${tag === activeTag ? " active" : ""}"
+        type="button"
+        data-tag="${esc(tag)}"
+        aria-pressed="${tag === activeTag}"
+      >
+        ${esc(tag)}
+      </button>
+    `).join("");
   }
 
+  // CONTENIDO VISUAL DE CADA TARJETA.
   function cardMedia(post) {
-    if (post.image) return `<img src="${esc(post.image)}" alt="${esc(post.imageAlt || post.title || "Imagen de publicación")}" loading="lazy">`;
-    if (post.type === "youtube" || post.type === "mp4") return `<div class="video-thumb" aria-hidden="true">▶</div>`;
+
+    // 1. YOUTUBE: miniatura real del video.
+    if (post.type === "youtube") {
+      const videoId = getYouTubeId(post.media || "");
+
+      const thumbnail = post.thumbnail ||
+        (videoId
+          ? `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`
+          : "");
+
+      if (thumbnail) {
+        return `
+          <img
+            src="${esc(thumbnail)}"
+            alt="Vista previa: ${esc(post.title)}"
+            loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.hidden=false;"
+          >
+
+          <span class="media-play" hidden>▶</span>
+        `;
+      }
+
+      return `
+        <div class="video-thumb">
+          <span>▶</span>
+        </div>
+      `;
+    }
+
+    // 2. MP4: vista previa del video original.
+    if (post.type === "mp4") {
+      return `
+        <video
+          class="card-video"
+          muted
+          autoplay
+          loop
+          playsinline
+          preload="metadata"
+          ${post.thumbnail
+            ? `poster="${esc(post.thumbnail)}"`
+            : ""}
+        >
+          <source
+            src="${esc(post.media || "")}"
+            type="video/mp4"
+          >
+        </video>
+
+        <span class="media-play">▶</span>
+      `;
+    }
+
+    // 3. IMÁGENES: fotografía original.
+    if (post.type === "image" && post.image) {
+      return `
+        <img
+          src="${esc(post.image)}"
+          alt="${esc(post.imageAlt || post.title || "Imagen")}"
+          loading="lazy"
+        >
+      `;
+    }
+
+    // 4. PUBLICACIONES ESCRITAS: portada editorial.
+    if (post.type === "text") {
+      return `
+        <div class="text-thumb">
+          <span>PROCESO COLECTIVO</span>
+          <h3>${esc(post.title || "")}</h3>
+          <p>${esc(post.caption || "")}</p>
+        </div>
+      `;
+    }
+
     return "";
   }
 
+  // CONSTRUCCIÓN DEL TABLERO.
   function render() {
-    const term = search.value.trim().toLocaleLowerCase("es");
-    const visible = posts.filter(p => {
-      const tagOK = activeTag === "Todo" || p.category === activeTag;
-      const haystack = [p.title, p.caption, p.body, p.category, p.id].join(" ").toLocaleLowerCase("es");
-      return tagOK && haystack.includes(term);
+    const term = search.value
+      .trim()
+      .toLocaleLowerCase("es");
+
+    const visible = posts.filter(post => {
+      const tagOK =
+        activeTag === "Todo" ||
+        post.category === activeTag;
+
+      const content = [
+        post.title,
+        post.caption,
+        post.body,
+        post.category,
+        post.id
+      ].join(" ").toLocaleLowerCase("es");
+
+      return tagOK && content.includes(term);
     });
-    count.textContent = `${visible.length} ${visible.length === 1 ? "POST" : "POSTS"}`;
+
+    count.textContent =
+      `${visible.length} ${visible.length === 1 ? "POST" : "POSTS"}`;
+
     empty.hidden = visible.length > 0;
-    wall.innerHTML = visible.map(p => {
-      const label = p.type === "youtube" ? "YOUTUBE" : p.type === "mp4" ? "VIDEO" : p.type === "text" ? "TEXTO" : "IMAGEN";
-      return `<article class="post-card" tabindex="0" role="button" data-post="${esc(p.id)}" aria-label="Abrir publicación: ${esc(p.title)}">
-        <div class="post-media">${cardMedia(p)}<span class="media-label">${label}</span></div>
-        <div class="post-preview"><div class="post-category">${esc(p.category || "General")}</div><h2>${esc(p.title || "")}</h2>${p.caption ? `<p>${esc(p.caption)}</p>` : ""}<div class="post-date">${dateText(p.date)}</div></div>
-      </article>`;
+
+    wall.innerHTML = visible.map(post => {
+      const label = {
+        youtube: "YOUTUBE",
+        mp4: "VIDEO",
+        text: "TEXTO",
+        image: "IMAGEN"
+      }[post.type] || "PUBLICACIÓN";
+
+      return `
+        <article
+          class="post-card"
+          tabindex="0"
+          role="button"
+          data-post="${esc(post.id)}"
+          aria-label="Abrir publicación: ${esc(post.title)}"
+        >
+          <div class="post-media">
+            ${cardMedia(post)}
+            <span class="media-label">${label}</span>
+          </div>
+
+          <div class="post-preview">
+            <div class="post-category">
+              ${esc(post.category || "General")}
+            </div>
+
+            <h2>${esc(post.title || "")}</h2>
+
+            ${post.caption
+              ? `<p>${esc(post.caption)}</p>`
+              : ""}
+
+            <div class="post-date">
+              ${dateText(post.date)}
+            </div>
+          </div>
+        </article>
+      `;
     }).join("");
   }
 
+  // ABRIR PUBLICACIÓN COMPLETA.
   function openPost(id) {
-    const p = posts.find(item => item.id === id);
-    if (!p) return;
+    const post = posts.find(item => item.id === id);
+
+    if (!post) return;
+
     let media = "";
-    if (p.type === "image" && p.image) {
-      media = `<div class="full-media"><img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.title || "Imagen de publicación")}"></div>`;
-    } else if (p.type === "youtube") {
-      const videoId = getYouTubeId(p.media || "");
-      media = videoId
-        ? `<div class="full-video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}" title="${esc(p.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`
-        : `<p class="full-copy">No se pudo reconocer el enlace de YouTube. Revisá el campo media en posts.js.</p>`;
-    } else if (p.type === "mp4") {
-      media = `<div class="full-media"><video controls playsinline preload="metadata" poster="${esc(p.image || "")}"><source src="${esc(p.media || "")}" type="video/mp4">Tu navegador no puede reproducir este video.</video></div>`;
-    } else if (p.type === "image" && p.image) {
-      media = `<div class="full-media"><img src="${esc(p.image)}" alt="${esc(p.title || "Imagen")}"></div>`;
+
+    // IMAGEN.
+    if (post.type === "image" && post.image) {
+      media = `
+        <div class="full-media">
+          <img
+            src="${esc(post.image)}"
+            alt="${esc(post.imageAlt || post.title || "Imagen")}"
+          >
+        </div>
+      `;
     }
-    const caption = p.caption ? `<p class="full-caption">${esc(p.caption)}</p>` : "";
-    const body = p.body ? `<div class="full-text">${esc(p.body)}</div>` : "";
-    const credit = p.credit ? `<div class="full-credit">Fuente / autoría: ${esc(p.credit)} · ${esc(p.id)}</div>` : `<div class="full-credit">${esc(p.id)}</div>`;
-    dialogBody.innerHTML = `<article class="post-full">${media}<div class="full-copy"><div class="full-meta">${esc(p.category || "General")} · ${dateText(p.date)} · ${esc(p.id)}</div><h2>${esc(p.title || "")}</h2>${caption}${body}${credit}</div></article>`;
+
+    // YOUTUBE.
+    else if (post.type === "youtube") {
+      const videoId = getYouTubeId(post.media || "");
+
+      media = videoId
+        ? `
+          <div class="full-video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}"
+              title="${esc(post.title)}"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+        `
+        : `
+          <p class="full-copy">
+            No se pudo reconocer el enlace de YouTube.
+            Revisá el campo media en posts.js.
+          </p>
+        `;
+    }
+
+    // MP4.
+    else if (post.type === "mp4") {
+      media = `
+        <div class="full-media">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            ${post.thumbnail
+              ? `poster="${esc(post.thumbnail)}"`
+              : ""}
+          >
+            <source
+              src="${esc(post.media || "")}"
+              type="video/mp4"
+            >
+            Tu navegador no puede reproducir este video.
+          </video>
+        </div>
+      `;
+    }
+
+    const caption = post.caption
+      ? `<p class="full-caption">${esc(post.caption)}</p>`
+      : "";
+
+    const body = post.body
+      ? `<div class="full-text">${esc(post.body)}</div>`
+      : "";
+
+    const credit = `
+      <div class="full-credit">
+        ${post.credit
+          ? `Fuente / autoría: ${esc(post.credit)} · `
+          : ""}
+        ${esc(post.id)}
+      </div>
+    `;
+
+    dialogBody.innerHTML = `
+      <article class="post-full">
+
+        ${media}
+
+        <div class="full-copy">
+
+          <div class="full-meta">
+            ${esc(post.category || "General")}
+            · ${dateText(post.date)}
+            · ${esc(post.id)}
+          </div>
+
+          <h2>${esc(post.title || "")}</h2>
+
+          ${caption}
+
+          ${body}
+
+          ${credit}
+
+        </div>
+      </article>
+    `;
+
     dialog.showModal();
   }
 
+  // FILTROS.
   tagList.addEventListener("click", event => {
     const button = event.target.closest("[data-tag]");
+
     if (!button) return;
+
     activeTag = button.dataset.tag;
+
     renderTags();
     render();
   });
+
+  // BUSCADOR.
   search.addEventListener("input", render);
+
+  // CLIC EN LAS TARJETAS.
   wall.addEventListener("click", event => {
     const card = event.target.closest("[data-post]");
-    if (card) openPost(card.dataset.post);
+
+    if (card) {
+      openPost(card.dataset.post);
+    }
   });
+
+  // ACCESIBILIDAD CON TECLADO.
   wall.addEventListener("keydown", event => {
-    if ((event.key === "Enter" || event.key === " ") && event.target.matches("[data-post]")) {
+    if (
+      (event.key === "Enter" || event.key === " ") &&
+      event.target.matches("[data-post]")
+    ) {
       event.preventDefault();
       openPost(event.target.dataset.post);
     }
   });
-  document.getElementById("dialogClose").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 
+  // CERRAR VISOR.
+  document
+    .getElementById("dialogClose")
+    .addEventListener("click", () => dialog.close());
+
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+
+  // REDES SOCIALES.
   const config = window.PROCESO_CONFIG || {};
-  const ig = document.getElementById("instagramLink");
+
+  const instagram = document.getElementById("instagramLink");
   const x = document.getElementById("xLink");
-  if (ig && config.instagram) ig.href = config.instagram;
-  if (x && config.x) x.href = config.x;
+
+  if (instagram && config.instagram) {
+    instagram.href = config.instagram;
+  }
+
+  if (x && config.x) {
+    x.href = config.x;
+  }
+
+  // INICIALIZAR.
   renderTags();
   render();
+
 })();

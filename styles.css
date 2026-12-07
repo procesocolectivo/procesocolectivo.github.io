@@ -158,7 +158,8 @@ input {
 }
 
 .intro-text {
-  max-width: 600px;
+  max-width: 780px;
+  width: 100%;
   color: var(--muted);
   font-size: .98rem;
   line-height: 1.8;
@@ -807,5 +808,3 @@ input {
     font-size: .98rem;
   }
 }
-
-

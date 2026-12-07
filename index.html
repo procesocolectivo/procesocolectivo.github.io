@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PROCESO Colectivo: revista digital y espacio de comunicación cibertransfeminista.">
+  <meta name="theme-color" content="#f4f2ef">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https:; media-src 'self' https:; style-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; upgrade-insecure-requests">
+  <title>PROCESO Colectivo</title>
+  <link rel="icon" href="assets/images/logo-proceso-globo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-config.js" defer></script>
+  <script src="posts.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="header-logo" href="index.html" aria-label="PROCESO Colectivo, inicio">
+      <img src="assets/images/logo-proceso-barra.png" alt="PROCESO Colectivo">
+    </a>
+    <nav class="main-nav" aria-label="Menú principal">
+      <a class="nav-link active" href="index.html">Inicio</a>
+      <a class="nav-link" href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow">REVISTA DIGITAL · CIBERTRANSFEMINISMO</p>
+        <h1>Ideas, imágenes<br>y movimiento<span>.</span></h1>
+        <p class="intro-text">Un espacio independiente para compartir publicaciones, materiales audiovisuales, fotografías y miradas que nos mueven.</p>
+      </div>
+      <div class="intro-mark"><img src="assets/images/logo-proceso-globo.png" alt="" aria-hidden="true"></div>
+    </section>
+
+    <section class="feed-section" aria-label="Publicaciones">
+      <div class="feed-tools">
+        <div class="feed-heading">
+          <span class="feed-kicker">EL ARCHIVO EN MOVIMIENTO</span>
+          <span class="post-count" id="postCount"></span>
+        </div>
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <span class="sr-only">Buscar publicaciones</span>
+          <input id="searchInput" type="search" placeholder="Buscar...">
+        </label>
+      </div>
+      <div class="tag-list" id="tagList" aria-label="Filtrar publicaciones"></div>
+      <div class="post-wall" id="postWall"></div>
+      <p class="empty-state" id="emptyState" hidden>No encontramos publicaciones con esa búsqueda.</p>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <a class="footer-logo" href="index.html" aria-label="PROCESO Colectivo, inicio">
+      <img src="assets/images/logo-proceso-barra.png" alt="PROCESO Colectivo">
+    </a>
+    <div class="footer-socials">
+      <a id="instagramLink" href="#" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      <a id="xLink" href="#" target="_blank" rel="noopener noreferrer">X ↗</a>
+    </div>
+  </footer>
+
+  <dialog class="post-dialog" id="postDialog" aria-label="Publicación">
+    <button class="dialog-close" id="dialogClose" aria-label="Cerrar publicación">×</button>
+    <div id="dialogBody"></div>
+  </dialog>
+</body>
+</html>

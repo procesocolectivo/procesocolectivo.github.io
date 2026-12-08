@@ -62,11 +62,11 @@ En la sección CONTACTO vas a encontrar el correo electrónico de este espacio y
     type: "youtube",
     category: "Audiovisual",
     date: "2026-12-07",
-    title: "Video de YouTube",
-    caption: "Descripción del material audiovisual.",
-    body: "Acá podés escribir el contexto del video, explicar por qué lo compartís o agregar información sobre su contenido.",
-    media: "https://www.youtube.com/watch?v=ID_DEL_VIDEO",
-    credit: "Canal o fuente original"
+    title: "COMO SER PERFECTO - OFELIA FERNANDEZ",
+    caption: "Un documental que vale la pena compartir.",
+    body: "A traves de un recorrido por distintas localidades del país, Ofelia Fernandez se acerca a estudiantes para escuchar sus experiencias y comprender cuál es la actualidad de lxs adolescentes.",
+    media: "https://www.youtube.com/watch?v=5q1FlF2um9U",
+    credit: "Corta y Fundar"
   },
 
   // MP4: muestra el video directamente en el tablero.

@@ -18,13 +18,10 @@ window.PROCESO_POSTS = [
   title: "¿De dónde nace PROCESO Colectivo?",
   caption: "Una iniciativa para poner ideas en circulación, conectar experiencias y abrir conversaciones más allá de la pantalla.",
   body: `A veces, todo empieza con algo tan simple como estar sentado mirando un documental. Una escena, una frase, una noticia o una imagen despiertan una pregunta, una reflexión o incluso una incomodidad. Y aparece otra pregunta: ¿por qué no compartirlo? ¿Por qué no abrir ese contenido a otras miradas, conversaciones y debates?
-
 De esa inquietud nace PROCESO Colectivo: de las ganas de hacer circular aquello que merece ser visto, leído, escuchado o pensado. Un documental, una publicación, una fotografía, una noticia, un archivo o cualquier material que pueda aportar una perspectiva, despertar una discusión o generar un intercambio.
 
 **Pero la propuesta no termina en una página web.**
-
 La intención es llevar esas publicaciones a la calle, hacer que aparezcan en los recorridos cotidianos y que puedan encontrarse de manera inesperada. A través de stickers distribuidos en distintos puntos, cada QR será una puerta de entrada a una publicación: un contenido para descubrir, compartir, cuestionar o debatir.
-
 El recorrido comienza en los territorios más cercanos: el Gran Buenos Aires, de donde nace esta iniciativa, y la Ciudad Autónoma de Buenos Aires, parte de los recorridos cotidianos. Desde ahí, la intención es ampliar progresivamente esa circulación hacia otros lugares de la Argentina.
 
 **¿Y qué lugar ocupa esta página?**

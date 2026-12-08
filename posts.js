@@ -50,7 +50,6 @@ Porque compartir también implica hacerse responsable de lo que se comunica: cui
 
 Si tenés una publicación para compartir, una fotografía, un documental, una noticia, un proyecto, un archivo o algún material que consideres interesante para acercar a otras personas, podés ponerte en contacto.
 También son bienvenidas las consultas, sugerencias, recomendaciones y propuestas de colaboración. 
-
 En la sección CONTACTO vas a encontrar el correo electrónico de este espacio y nuestras redes. Escribinos, acercanos tu propuesta o simplemente compartí aquello que creés que merece circular.
 **Toda mirada suma. Todo aporte puede abrir una nueva conversación.**
 

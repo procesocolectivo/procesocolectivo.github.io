@@ -9,6 +9,7 @@ window.PROCESO_POSTS = [
 
   // PRESENTACIÓN: conserva el logo oficial.
 
+
 {
   id: "PC-0001",
   type: "image",
@@ -20,27 +21,23 @@ window.PROCESO_POSTS = [
 
 De esa inquietud nace PROCESO Colectivo: de las ganas de hacer circular aquello que merece ser visto, leído, escuchado o pensado. Un documental, una publicación, una fotografía, una noticia, un archivo o cualquier material que pueda aportar una perspectiva, despertar una discusión o generar un intercambio.
 
-Pero la propuesta no termina en una página web.
+**Pero la propuesta no termina en una página web.**
 
 La intención es llevar esas publicaciones a la calle, hacer que aparezcan en los recorridos cotidianos y que puedan encontrarse de manera inesperada. A través de stickers distribuidos en distintos puntos, cada QR será una puerta de entrada a una publicación: un contenido para descubrir, compartir, cuestionar o debatir.
 
 El recorrido comienza en los territorios más cercanos: el Gran Buenos Aires, de donde nace esta iniciativa, y la Ciudad Autónoma de Buenos Aires, parte de los recorridos cotidianos. Desde ahí, la intención es ampliar progresivamente esa circulación hacia otros lugares de la Argentina.
 
-¿Y qué lugar ocupa esta página?
-
+**¿Y qué lugar ocupa esta página?**
 PROCESO Colectivo también funciona como un archivo público y un punto de referencia. Un espacio donde cada publicación tiene su lugar, su contexto y su procedencia. La idea es que quienes encuentren un sticker puedan llegar directamente al contenido original y reconocer desde dónde se comparte, sin depender de intermediarios ni de reproducciones que puedan alterar su sentido o su origen.
+Porque compartir también implica hacerse responsable de lo que se comunica: cuidar las fuentes, preservar los contextos y dejar en claro de dónde viene cada publicación. No se trata solamente de pegar un QR en una pared, se trata de poner ideas en circulación, conectar experiencias y habilitar conversaciones.
 
-Porque compartir también implica hacerse responsable de lo que se comunica: cuidar las fuentes, preservar los contextos y dejar en claro de dónde viene cada publicación.
-
-No se trata solamente de pegar un QR en una pared. Se trata de poner ideas en circulación, conectar experiencias y habilitar conversaciones.
-
-Tecnología, memoria y resistencia colectiva.
-
-Que las ideas salgan de la pantalla, encuentren otros espacios y sigan su propio recorrido.`,
+**Tecnología, memoria y resistencia colectiva.**
+**Que las ideas salgan de la pantalla, encuentren otros espacios y sigan su propio recorrido.**`,
   image: "assets/images/logo-proceso-globo.png",
   imageAlt: "Identidad visual de PROCESO Colectivo",
   credit: "PROCESO Colectivo"
 },
+
 
 
   // PUBLICACIÓN EDITORIAL: solamente texto.

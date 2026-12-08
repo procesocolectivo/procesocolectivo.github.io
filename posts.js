@@ -20,7 +20,7 @@ window.PROCESO_POSTS = [
   body: `A veces, todo empieza con algo tan simple como estar sentado mirando un documental. Una escena, una frase, una noticia o una imagen despiertan una pregunta, una reflexión o incluso una incomodidad. Y aparece otra pregunta: ¿por qué no compartirlo? ¿Por qué no abrir ese contenido a otras miradas, conversaciones y debates?
 De esa inquietud nace PROCESO Colectivo: de las ganas de hacer circular aquello que merece ser visto, leído, escuchado o pensado. Un documental, una publicación, una fotografía, una noticia, un archivo o cualquier material que pueda aportar una perspectiva, despertar una discusión o generar un intercambio.
 
-**Pero la propuesta no termina en una página web.**
+**Pero la propuesta no termina en un sitio web**
 La intención es llevar esas publicaciones a la calle, hacer que aparezcan en los recorridos cotidianos y que puedan encontrarse de manera inesperada. A través de stickers distribuidos en distintos puntos, cada QR será una puerta de entrada a una publicación: un contenido para descubrir, compartir, cuestionar o debatir.
 El recorrido comienza en los territorios más cercanos: el Gran Buenos Aires, de donde nace esta iniciativa, y la Ciudad Autónoma de Buenos Aires, parte de los recorridos cotidianos. Desde ahí, la intención es ampliar progresivamente esa circulación hacia otros lugares de la Argentina.
 
@@ -49,13 +49,9 @@ Porque compartir también implica hacerse responsable de lo que se comunica: cui
   body: `PROCESO Colectivo es un espacio abierto al intercambio y a la participación.
 
 Si tenés una publicación para compartir, una fotografía, un documental, una noticia, un proyecto, un archivo o algún material que consideres interesante para acercar a otras personas, podés ponerte en contacto.
+También son bienvenidas las consultas, sugerencias, recomendaciones y propuestas de colaboración. 
 
-También son bienvenidas las consultas, sugerencias, recomendaciones y propuestas de colaboración.
-
-No hace falta formar parte de ningún equipo ni tener una propuesta terminada. A veces, una conversación o una idea pueden ser el comienzo de algo nuevo.
-
-En la sección CONTACTO vas a encontrar el correo electrónico de este espacio. Escribinos, acercanos tu propuesta o simplemente compartí aquello que creés que merece circular.
-
+En la sección CONTACTO vas a encontrar el correo electrónico de este espacio y nuestras redes. Escribinos, acercanos tu propuesta o simplemente compartí aquello que creés que merece circular.
 **Toda mirada suma. Todo aporte puede abrir una nueva conversación.**
 
 PROCESO Colectivo.`,

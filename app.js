@@ -51,6 +51,31 @@
       .join("");
   }
 
+  // GENERAR ENLACE PERMANENTE DE UNA PUBLICACIÓN
+  function getPostUrl(id) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("post", id);
+    url.hash = "";
+    return url.toString();
+  }
+
+  // ACTUALIZAR LA DIRECCIÓN DEL NAVEGADOR
+  function updatePostUrl(id) {
+    const url = new URL(window.location.href);
+
+    if (id) {
+      url.searchParams.set("post", id);
+    } else {
+      url.searchParams.delete("post");
+    }
+
+    history.replaceState(
+      { postId: id || null },
+      "",
+      url.pathname + url.search + url.hash
+    );
+  }
+
   // IDENTIFICAR VIDEOS DE YOUTUBE
   function getYouTubeId(url) {
     try {
@@ -288,10 +313,14 @@
   }, true);
 
   // ABRIR PUBLICACIÓN COMPLETA
-  function openPost(id) {
+  function openPost(id, changeAddress = true) {
     const post = posts.find(item => item.id === id);
 
     if (!post) return;
+
+    if (changeAddress) {
+      updatePostUrl(post.id);
+    }
 
     let media = "";
 
@@ -354,7 +383,7 @@
       `;
     }
 
-    // TEXTO DESCRIPTIVO
+    // DESCRIPCIÓN
     const caption = post.caption
       ? `<p class="full-caption">${esc(post.caption)}</p>`
       : "";
@@ -363,6 +392,21 @@
     const body = post.body
       ? `<div class="full-text">${formatText(post.body)}</div>`
       : "";
+
+    // ENLACE PERMANENTE
+    const postUrl = getPostUrl(post.id);
+
+    const permalink = `
+      <div class="post-permalink">
+        <button
+          type="button"
+          class="copy-post-link"
+          data-copy-link="${esc(post.id)}"
+        >
+          Copiar enlace de esta publicación
+        </button>
+      </div>
+    `;
 
     // CRÉDITOS
     const credit = `
@@ -393,6 +437,8 @@
 
           ${body}
 
+          ${permalink}
+
           ${credit}
 
         </div>
@@ -402,6 +448,27 @@
 
     dialog.showModal();
   }
+
+  // COPIAR ENLACE INDIVIDUAL
+  dialogBody.addEventListener("click", async event => {
+    const button = event.target.closest("[data-copy-link]");
+
+    if (!button) return;
+
+    const id = button.dataset.copyLink;
+    const url = getPostUrl(id);
+
+    try {
+      await navigator.clipboard.writeText(url);
+
+      button.textContent = "¡Enlace copiado!";
+    } catch (_) {
+      window.prompt(
+        "Copiá el enlace de esta publicación:",
+        url
+      );
+    }
+  });
 
   // FILTROS DE CATEGORÍAS
   tagList.addEventListener("click", event => {
@@ -449,6 +516,11 @@
     }
   });
 
+  // AL CERRAR, VOLVER A LA DIRECCIÓN GENERAL
+  dialog.addEventListener("close", () => {
+    updatePostUrl(null);
+  });
+
   // REDES SOCIALES
   const config = window.PROCESO_CONFIG || {};
 
@@ -466,5 +538,17 @@
   // INICIALIZAR TABLERO
   renderTags();
   render();
+
+  // ABRIR AUTOMÁTICAMENTE LA PUBLICACIÓN SI VIENE DE UN QR
+  const params = new URLSearchParams(window.location.search);
+  const postId = params.get("post");
+
+  if (postId) {
+    const requestedPost = posts.find(post => post.id === postId);
+
+    if (requestedPost) {
+      openPost(requestedPost.id, false);
+    }
+  }
 
 })();

@@ -64,13 +64,17 @@ En la sección CONTACTO vas a encontrar el correo electrónico de este espacio y
     date: "2026-12-07",
     title: "COMO SER PERFECTO - OFELIA FERNANDEZ",
     caption: "Un documental que vale la pena compartir.",
-    body: "Hay algo que me parece especialmente valioso de este documental: salir a recorrer el país, acercarse a las escuelas y escuchar a quienes muchas veces son objeto de debate, pero pocas veces protagonistas delas conversaciones públicas. En ¿Cómo ser perfecto?, Ofelia Fernández recorre 17 pueblos y ciudades, se encuentra con estudiantes secundarios y recupera sus experiencias, preocupaciones y formas de mirar el mundo.
-    Me parece importante ese trabajo territorial: entender que las adolescencias no son una realidad uniforme y que sus vivencias también están atravesadas por el lugar donde crecen, estudian y construyen sus vínculos. Según UNICEF, en 2026 el 17% de adolescentes de entre 13 y 17 años manifestó haber sufrido bullying. Además, el 47% señaló que algún compañero o compañera de su escuela había atravesado esa situación.Por otro lado, una investigación de UNICEF realizada con casi 6.000 adolescentes de nueve provincias identificó la discriminación, el bullying y el cyberbullying entre los factores que afectan su salud mental.
-    Son cifras que invitan a mirar más allá de los números. Detrás de cada dato hay historias, experiencias y realidades que necesitan ser escuchadas. Me quedo con algo fundamental: no podemos seguir hablando de las adolescencias sin darles lugar a sus propias voces. Escucharlas también es una forma de reconocerlas como protagonistas del presente, no solamente como quienes algún día construirán el futuro.
-  **¿Estamos generando espacios reales para escuchar lo que tienen para decir?**",
-    media: "https://www.youtube.com/watch?v=5q1FlF2um9U",
-    credit: "Corta y Fundar"
-  },
+    body: `Hay algo que me parece especialmente valioso de este documental: salir a recorrer el país, acercarse a las escuelas y escuchar a quienes muchas veces son objeto de debate, pero pocas veces protagonistas de las conversaciones públicas.
+En ¿Cómo ser perfecto?, Ofelia Fernández recorre 17 pueblos y ciudades, se encuentra con estudiantes secundarios y recupera sus experiencias, preocupaciones y formas de mirar el mundo. Me parece importante ese trabajo territorial: entender que las adolescencias no son una realidad uniforme y que sus vivencias también están atravesadas por el lugar donde crecen, estudian y construyen sus vínculos.
+Los datos ayudan a dimensionar algunos de estos desafíos. Según UNICEF, en 2026 el 17% de adolescentes de entre 13 y 17 años manifestó haber sufrido bullying. Además, el 47% señaló que algún compañero o compañera de su escuela había atravesado esa situación.
+Por otro lado, una investigación de UNICEF realizada con casi 6.000 adolescentes de nueve provincias identificó la discriminación, el bullying y el cyberbullying entre los factores que afectan su salud mental.
+Son cifras que invitan a mirar más allá de los números. Detrás de cada dato hay historias, experiencias y realidades que necesitan ser escuchadas.
+Me quedo con algo fundamental: no podemos seguir hablando de las adolescencias sin darles lugar a sus propias voces. Escucharlas también es una forma de reconocerlas como protagonistas del presente, no solamente como quienes algún día construirán el futuro.
+
+**¿Estamos generando espacios reales para escuchar lo que tienen para decir?**`,
+  media: "https://youtu.be/5q1FlF2um9U",
+  credit: "Documental ¿Cómo ser perfecto? — Ofelia Fernández / Datos: UNICEF"
+},
 
   // MP4: muestra el video directamente en el tablero.
   {

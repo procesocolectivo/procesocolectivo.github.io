@@ -35,6 +35,22 @@
       "'": "&#39;"
     })[c]);
 
+  // FORMATO DE TEXTO: NEGRITAS Y PÁRRAFOS
+  function formatText(value) {
+    if (!value) return "";
+
+    return String(value)
+      .split(/\n\s*\n/)
+      .map(paragraph => {
+        const safeText = esc(paragraph)
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\n/g, "<br>");
+
+        return `<p>${safeText}</p>`;
+      })
+      .join("");
+  }
+
   // IDENTIFICAR VIDEOS DE YOUTUBE
   function getYouTubeId(url) {
     try {
@@ -255,7 +271,6 @@
   }
 
   // FALLBACK DE MINIATURAS DE YOUTUBE
-  // Compatible con CSP: no utiliza onerror inline.
   wall.addEventListener("error", event => {
     const image = event.target;
 
@@ -339,13 +354,14 @@
       `;
     }
 
-    // TEXTO
+    // TEXTO DESCRIPTIVO
     const caption = post.caption
       ? `<p class="full-caption">${esc(post.caption)}</p>`
       : "";
 
+    // CUERPO CON NEGRITAS Y PÁRRAFOS
     const body = post.body
-      ? `<div class="full-text">${esc(post.body)}</div>`
+      ? `<div class="full-text">${formatText(post.body)}</div>`
       : "";
 
     // CRÉDITOS

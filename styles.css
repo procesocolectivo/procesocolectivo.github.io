@@ -813,5 +813,18 @@ input {
 
   .nav-link {
     font-size: .98rem;
+
+  .full-text p {
+  margin: 0 0 1.2em;
+}
+
+.full-text p:last-child {
+  margin-bottom: 0;
+}
+
+.full-text strong {
+  font-weight: 800;
+  color: var(--ink);
+}
   }
 }

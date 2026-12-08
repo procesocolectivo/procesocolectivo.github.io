@@ -45,14 +45,25 @@ Que las ideas salgan de la pantalla, encuentren otros espacios y sigan su propio
 
   // PUBLICACIÓN EDITORIAL: solamente texto.
   {
-    id: "PC-0002",
-    type: "text",
-    category: "Editorial",
-    date: "2026-12-07",
-    title: "Un archivo abierto y en movimiento",
-    caption: "Publicaciones, fotografías, videos y materiales para hacer circular otras miradas.",
-    body: "Este espacio está pensado para compartir ideas y materiales que merecen circular.\n\nPodés utilizar esta sección para escribir reflexiones, presentar investigaciones, compartir opiniones o publicar textos completos.",
-    credit: "PROCESO Colectivo"
+  id: "PC-0002",
+  type: "text",
+  category: "Texto",
+  date: "2026-12-07",
+  title: "Un espacio abierto y en movimiento",
+  caption: "Publicaciones, fotografías, materiales audiovisuales e ideas para hacer circular otras miradas.",
+  body: `PROCESO Colectivo es un espacio independiente de comunicación, encuentro e intercambio. Un lugar para compartir publicaciones, noticias, fotografías, materiales audiovisuales, documentos y contenidos que inviten a conocer otras perspectivas, recuperar memorias, generar preguntas y abrir debates.
+
+La propuesta es hacer circular información, ideas y experiencias; conectar distintas miradas y acercar contenidos que muchas veces quedan fuera de los espacios habituales de comunicación.
+
+Este espacio también está abierto a quienes quieran participar, compartir una mirada, acercar una publicación, recomendar un documental, enviar fotografías o proponer algún material para su difusión.
+
+En la sección Contacto se encuentra el correo electrónico de PROCESO Colectivo. Toda comunicación, propuesta o colaboración es más que bienvenida.
+
+Porque las ideas crecen cuando circulan, se comparten y encuentran nuevas voces.
+
+PROCESO Colectivo.
+Tecnología, memoria y resistencia colectiva.`,
+  credit: "PROCESO Colectivo"
   },
 
   // YOUTUBE: se genera automáticamente su miniatura.

@@ -65,10 +65,13 @@ En la sección CONTACTO vas a encontrar el correo electrónico de este espacio y
     title: "COMO SER PERFECTO - OFELIA FERNANDEZ",
     caption: "Un documental que vale la pena compartir.",
     body: `Hay algo que me parece especialmente valioso de este documental: salir a recorrer el país, acercarse a las escuelas y escuchar a quienes muchas veces son objeto de debate, pero pocas veces protagonistas de las conversaciones públicas.
-En ¿Cómo ser perfecto?, Ofelia Fernández recorre 17 pueblos y ciudades, se encuentra con estudiantes secundarios y recupera sus experiencias, preocupaciones y formas de mirar el mundo. Me parece importante ese trabajo territorial, entender que las adolescencias no son una realidad uniforme; sus vivencias también están atravesadas por el lugar donde crecen, estudian y construyen sus vínculos.
-Según UNICEF, en 2026 el 17% de adolescentes de entre 13 y 17 años manifestó haber sufrido bullying. Además, el 47% señaló que algún compañero o compañera de su escuela había atravesado esa situación.En otra investigación de UNICEF realizada con casi 6.000 adolescentes de nueve provincias identificó la discriminación, el bullying y el cyberbullying entre los factores que afectan su salud mental.
+En *¿Cómo ser perfecto?*, Ofelia Fernández recorre 17 pueblos y ciudades, se encuentra con estudiantes secundarios y recupera sus experiencias, preocupaciones y formas de mirar el mundo. Me parece importante ese trabajo territorial, entender que las adolescencias no son una realidad uniforme; sus vivencias también están atravesadas por el lugar donde crecen, estudian y construyen sus vínculos.
+Y cuando hablamos de las juventudes, también es necesario mirar las condiciones materiales en las que se desarrollan sus vidas. El acceso al trabajo, la posibilidad de proyectar un futuro y las dificultades económicas forman parte de esa realidad. Según los datos del Mapa de la Deuda de las Familias Argentinas, en junio de 2026 la tasa de mora entre las personas menores de 25 años alcanzó el 36,84%, más del doble del promedio nacional. La situación también refleja una mayor dependencia de canales de financiamiento alternativos, como billeteras virtuales, tarjetas no bancarias y plataformas fintech, donde se concentran elevados niveles de incumplimiento.
+Estos números permiten ampliar la mirada: detrás de las estadísticas hay jóvenes que enfrentan dificultades para acceder al crédito tradicional, ingresos inestables y cada vez más obstáculos para sostener su economía cotidiana. Escuchar a las adolescencias y juventudes también implica preguntarnos por las condiciones sociales y económicas en las que crecen, las oportunidades que tienen y el futuro que imaginan.
 
-**¿Estamos generando espacios reales para escuchar lo que tienen para decir?**`,
+**¿Estamos generando espacios reales para escuchar lo que tienen para decir?**
+
+Fuente: https://mapadeladeuda.ar/`,
   media: "https://youtu.be/5q1FlF2um9U",
   credit: "Documental ¿Cómo ser perfecto? — Ofelia Fernández"
 },

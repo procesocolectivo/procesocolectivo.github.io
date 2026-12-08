@@ -1,6 +1,4 @@
-# PROCESO Colectivo — revista digital tipo Tumblr
-
-Esta versión tiene una pared de publicaciones en columnas (masonry / Tumblr), un visor ampliado para cada post y una página de contacto separada.
+# PROCESO Colectivo 
 
 ## Archivos
 
@@ -10,7 +8,7 @@ Esta versión tiene una pared de publicaciones en columnas (masonry / Tumblr), u
 - `site-config.js`: correo, Instagram y X.
 - `posts.js`: publicaciones del muro.
 - `app.js`: filtros, buscador y visor de publicaciones.
-- `contact.js`: completa los enlaces de contacto.
+- `contact.js`:  contacto.
 - `assets/images/`: logos e imágenes.
 - `assets/videos/`: videos MP4 propios y livianos.
 
@@ -20,20 +18,7 @@ Los logos enviados se guardaron en `assets/images/`:
 - `logo-proceso-barra.png`: versión horizontal sin fondo blanco, usada en la barra superior e inferior.
 - `logo-proceso-globo.png`: símbolo del globo, usado como favicon y elemento gráfico de portada.
 
-Si reemplazás los archivos, conservá esos nombres.
-
-## Configurar correo y redes
-
-Abrí `site-config.js` y reemplazá:
-- `completar@gmail.com` por tu Gmail público de contacto.
-- `TU_USUARIO` por tu usuario real de Instagram y X.
-- `instagramLabel` y `xLabel` por los nombres que querés mostrar.
-
-No agregues contraseñas, tokens ni información privada.
-
-## Agregar publicaciones
-
-Abrí `posts.js`. Cada objeto es un post. Los tipos disponibles son `image`, `youtube`, `mp4` y `text`.
+Si reemplazo los archivos, conservo esos nombres.
 
 ### Imagen con texto
 
